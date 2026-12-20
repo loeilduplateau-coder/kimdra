@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KIMDRA — Mini-séries drama | Côte d'Ivoire</title>
+<meta name="description" content="KIMDRA — Mini-séries drama chinoises et ivoiriennes. Par Kim, étudiante en sociologie, bilingue FR/ZH.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+/* ===== RESET & BASE ===== */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+  --bg: #0d0d0d;
+  --surface: #1a1a1a;
+  --accent: #ff3b5c;
+  --accent-2: #ffb347;
+  --text: #f5f5f5;
+  --muted: #a0a0a0;
+}
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+}
+h1, h2, h3 { font-family: 'Playfair Display', serif; }
+
+/* ===== NAV ===== */
+.nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.2rem 2rem;
+  position: sticky;
+  top: 0;
+  background: rgba(13,13,13,0.9);
+  backdrop-filter: blur(10px);
+  z-index: 100;
+  border-bottom: 1px solid #222;
+}
+.logo {
+  font-family: 'Playfair Display', serif;
+  font-weight: 900;
+  font-size: 1.6rem;
+  color: var(--text);
+  text-decoration: none;
+  letter-spacing: 1px;
+}
+.logo span { color: var(--accent); }
+.nav nav { display: flex; align-items: center; gap: 1.5rem; }
+.nav nav a {
+  color: var(--text);
+  text-decoration: none;
+  font-size: 0.95rem;
+  transition: color 0.3s;
+}
+.nav nav a:hover { color: var(--accent); }
+.lang-btn {
+  background: transparent;
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  padding: 0.4rem 0.9rem;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  transition: all 0.3s;
+}
+.lang-btn:hover { background: var(--accent); color: var(--bg); }
+
+/* ===== HERO ===== */
+.hero {
+  min-height: 85vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 2rem;
+  background: radial-gradient(ellipse at top, #1a1a2e 0%, var(--bg) 70%);
+}
+.hero-content { max-width: 800px; }
+.tagline {
+  color: var(--accent-2);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  margin-bottom: 1.5rem;
+}
+.hero h1 {
+  font-size: clamp(2.2rem, 6vw, 4rem);
+  line-height: 1.15;
+  margin-bottom: 1.5rem;
+}
+.subtitle {
+  color: var(--muted);
+  font-size: 1.1rem;
+  margin-bottom: 2.5rem;
+}
+.hero-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+
+/* ===== BOUTONS ===== */
+.btn {
+  padding: 0.9rem 2rem;
+  border-radius: 30px;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: all 0.3s;
+  border: none;
+  cursor: pointer;
+}
+.btn.primary { background: var(--accent); color: #fff; }
+.btn.primary:hover { background: #e02e4d; transform: translateY(-2px); }
+.btn.ghost {
+  border: 1px solid var(--text);
+  color: var(--text);
+  background: transparent;
+}
+.btn.ghost:hover { background: var(--text); color: var(--bg); }
+
+/* ===== SECTIONS ===== */
+.section { padding: 5rem 2rem; max-width: 1200px; margin: 0 auto; }
+.section.alt { background: var(--surface); max-width: none; }
+.section h2 {
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  text-align: center;
+  margin-bottom: 3rem;
+}
+.center { text-align: center; color: var(--muted); margin-bottom: 2rem; }
+
+/* ===== GRID ÉPISODES ===== */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 2rem;
+}
+.card {
+  background: var(--surface);
+  border-radius: 16px;
+  padding: 1.5rem;
+  transition: transform 0.3s, border 0.3s;
+  border: 1px solid #222;
+}
+.card:hover { transform: translateY(-6px); border-color: var(--accent); }
+.thumb {
+  font-size: 3rem;
+  text-align: center;
+  padding: 2rem 0;
+  background: linear-gradient(135deg, #1a1a2e, #2a1a2e);
+  border-radius: 12px;
+  margin-bottom: 1rem;
+}
+.card h3 { font-size: 1.2rem; margin-bottom: 0.5rem; }
+.card p { color: var(--muted); font-size: 0.92rem; }
+
+/* ===== À PROPOS ===== */
+.about { max-width: 800px; margin: 0 auto; }
+.about-text h2 { text-align: left; margin-bottom: 1.5rem; }
+.about-text p { color: var(--muted); font-size: 1.05rem; margin-bottom: 2rem; }
+.skills { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; }
+.skills li {
+  background: var(--bg);
+  padding: 0.9rem 1.2rem;
+  border-radius: 12px;
+  border-left: 3px solid var(--accent);
+}
+
+/* ===== CONTACT ===== */
+.contact-form {
+  max-width: 500px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+.contact-form input, .contact-form textarea {
+  background: var(--surface);
+  border: 1px solid #333;
+  color: var(--text);
+  padding: 1rem;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 1rem;
+}
+.contact-form input:focus, .contact-form textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+/* ===== FOOTER ===== */
+footer {
+  text-align: center;
+  padding: 2rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+  border-top: 1px solid #222;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 640px) {
+  .nav { padding: 1rem; }
+  .nav nav { gap: 0.9rem; }
+  .nav nav a { font-size: 0.85rem; }
+  .section { padding: 3rem 1.2rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<header class="nav">
+  <a href="#" class="logo">KIM<span>DRA</span></a>
+  <nav>
+    <a href="#episodes" data-fr="Épisodes" data-zh="剧集">Épisodes</a>
+    <a href="#apropos" data-fr="À propos" data-zh="关于">À propos</a>
+    <a href="#contact" data-fr="Contact" data-zh="联系">Contact</a>
+    <button id="langBtn" class="lang-btn">中文</button>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <p class="tagline" data-fr="Mini-séries · Drama · Culture" data-zh="迷你剧 · 剧情 · 文化">Mini-séries · Drama · Culture</p>
+    <h1 data-fr="Des histoires qui traversent les cultures" data-zh="跨越文化的故事">Des histoires qui traversent les cultures</h1>
+    <p class="subtitle" data-fr="Par Kim — étudiante en sociologie, bilingue français-chinois, basée en Côte d'Ivoire." data-zh="由Kim制作 — 社会学学生，法语中文双语，位于科特迪瓦。">Par Kim — étudiante en sociologie, bilingue français-chinois, basée en Côte d'Ivoire.</p>
+    <div class="hero-btns">
+      <a href="#episodes" class="btn primary" data-fr="Voir les épisodes" data-zh="观看剧集">Voir les épisodes</a>
+      <a href="#apropos" class="btn ghost" data-fr="Découvrir Kim" data-zh="了解Kim">Découvrir Kim</a>
+    </div>
+  </div>
+</section>
+
+<!-- EPISODES -->
+<section id="episodes" class="section">
+  <h2 data-fr="Épisodes" data-zh="剧集">Épisodes</h2>
+  <div class="grid">
+    <article class="card">
+      <div class="thumb">🎬</div>
+      <h3 data-fr="Épisode 1 — Le Pont" data-zh="第一集 — 桥">Épisode 1 — Le Pont</h3>
+      <p data-fr="Une rencontre entre Abidjan et Shanghai." data-zh="阿比让与上海的相遇。">Une rencontre entre Abidjan et Shanghai.</p>
+    </article>
+    <article class="card">
+      <div class="thumb">🌏</div>
+      <h3 data-fr="Épisode 2 — Deux langues" data-zh="第二集 — 两种语言">Épisode 2 — Deux langues</h3>
+      <p data-fr="Quand le français rencontre le mandarin." data-zh="当法语遇见普通话。">Quand le français rencontre le mandarin.</p>
+    </article>
+    <article class="card">
+      <div class="thumb">🎭</div>
+      <h3 data-fr="Épisode 3 — Identités" data-zh="第三集 — 身份">Épisode 3 — Identités</h3>
+      <p data-fr="Regard sociologique sur la jeunesse." data-zh="对青年的社会学视角。">Regard sociologique sur la jeunesse.</p>
+    </article>
+  </div>
+</section>
+
+<!-- À PROPOS -->
+<section id="apropos" class="section alt">
+  <div class="about">
+    <div class="about-text">
+      <h2 data-fr="À propos de Kim" data-zh="关于Kim">À propos de Kim</h2>
+      <p data-fr="Étudiante en sociologie, passionnée par les dramas chinois et la création vidéo. Je raconte des histoires courtes qui mêlent les cultures ivoirienne et chinoise." data-zh="社会学学生，热爱中国剧和视频创作。我讲述融合科特迪瓦与中国文化的短故事。">Étudiante en sociologie, passionnée par les dramas chinois et la création vidéo. Je raconte des histoires courtes qui mêlent les cultures ivoirienne et chinoise.</p>
+      <ul class="skills">
+        <li>🎥 <span data-fr="Caméra & jeu" data-zh="镜头与表演">Caméra & jeu</span></li>
+        <li>🌍 <span data-fr="Bilingue FR / ZH" data-zh="法语/中文双语">Bilingue FR / ZH</span></li>
+        <li>📚 <span data-fr="Sociologie" data-zh="社会学">Sociologie</span></li>
+        <li>✍️ <span data-fr="Écriture de mini-séries" data-zh="迷你剧编剧">Écriture de mini-séries</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="section">
+  <h2 data-fr="Contact" data-zh="联系">Contact</h2>
+  <p class="center" data-fr="Une collaboration ? Un projet ? Écris-nous." data-zh="合作？项目？联系我们。">Une collaboration ? Un projet ? Écris-nous.</p>
+  <form class="contact-form" onsubmit="return handleSubmit(event)">
+    <input type="text" placeholder="Nom / 姓名" required>
+    <input type="email" placeholder="Email / 邮箱" required>
+    <textarea placeholder="Message / 留言" rows="4" required></textarea>
+    <button type="submit" class="btn primary" data-fr="Envoyer" data-zh="发送">Envoyer</button>
+  </form>
+</section>
+
+<footer>
+  <p>© 2025 KIMDRA — <span data-fr="Côte d'Ivoire" data-zh="科特迪瓦">Côte d'Ivoire</span></p>
+</footer>
+
+<script>
+// ===== BASCULE DE LANGUE FR / ZH =====
+let currentLang = 'fr';
+const langBtn = document.getElementById('langBtn');
+
+langBtn.addEventListener('click', () => {
+  currentLang = currentLang === 'fr' ? 'zh' : 'fr';
+  langBtn.textContent = currentLang === 'fr' ? '中文' : 'FR';
+  document.documentElement.lang = currentLang === 'fr' ? 'fr' : 'zh';
+
+  document.querySelectorAll('[data-fr]').forEach(el => {
+    el.textContent = el.dataset[currentLang];
+  });
+});
+
+// ===== FORMULAIRE =====
+function handleSubmit(e) {
+  e.preventDefault();
+  const msg = currentLang === 'fr'
+    ? 'Merci ! Ton message a bien été envoyé. 🎬'
+    : '谢谢！你的消息已发送。🎬';
+  alert(msg);
+  e.target.reset();
+  return false;
+}
+
+// ===== ANIMATION AU SCROLL =====
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.style.opacity = '1';
+      entry.target.style.transform = 'translateY(0)';
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.card, .skills li').forEach(el => {
+  el.style.opacity = '0';
+  el.style.transform = 'translateY(20px)';
+  el.style.transition = 'opacity 0.6s, transform 0.6s';
+  observer.observe(el);
+});
+</script>
+</body>
+</html>
