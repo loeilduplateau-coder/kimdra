@@ -159,21 +159,18 @@ body::before {
 }
 .slide-1::before {
   background:
-    radial-gradient(ellipse at 30% 20%, rgba(255,59,92,0.25) 0%, transparent 50%),
-    radial-gradient(ellipse at 70% 80%, rgba(255,179,71,0.15) 0%, transparent 50%),
-    linear-gradient(135deg, #0d0d18 0%, #08080c 100%);
+    linear-gradient(135deg, rgba(13,13,24,0.88) 0%, rgba(8,8,12,0.95) 100%),
+    url('https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?w=1920&q=80') center/cover no-repeat;
 }
 .slide-2::before {
   background:
-    radial-gradient(ellipse at 70% 30%, rgba(255,179,71,0.22) 0%, transparent 50%),
-    radial-gradient(ellipse at 20% 70%, rgba(255,59,92,0.15) 0%, transparent 50%),
-    linear-gradient(135deg, #180d0d 0%, #08080c 100%);
+    linear-gradient(135deg, rgba(24,13,13,0.88) 0%, rgba(8,8,12,0.95) 100%),
+    url('https://images.unsplash.com/photo-1547981609-4b6bfe67ca0b?w=1920&q=80') center/cover no-repeat;
 }
 .slide-3::before {
   background:
-    radial-gradient(ellipse at 50% 40%, rgba(120,80,255,0.2) 0%, transparent 55%),
-    radial-gradient(ellipse at 80% 90%, rgba(255,59,92,0.15) 0%, transparent 50%),
-    linear-gradient(135deg, #0d1810 0%, #08080c 100%);
+    linear-gradient(135deg, rgba(13,24,16,0.88) 0%, rgba(8,8,12,0.95) 100%),
+    url('https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?w=1920&q=80') center/cover no-repeat;
 }
 
 .slide-content {
@@ -398,29 +395,40 @@ body::before {
 }
 .card:hover::before { opacity: 1; }
 
+/* Thumb avec image */
 .thumb {
   width: 100%;
   aspect-ratio: 16/10;
   border-radius: var(--radius-sm);
   margin-bottom: 1.5rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 3.5rem;
-  background: linear-gradient(135deg, rgba(255,59,92,0.15), rgba(255,179,71,0.15));
-  border: 1px solid var(--border);
   position: relative;
   overflow: hidden;
+  background-size: cover;
+  background-position: center;
+  border: 1px solid var(--border);
+  transition: transform 0.4s var(--transition);
 }
-.thumb::after {
+.card:hover .thumb { transform: scale(1.03); }
+
+.thumb::before {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(135deg, transparent 0%, rgba(255,255,255,0.08) 50%, transparent 100%);
-  transform: translateX(-100%);
-  transition: transform 0.6s var(--transition);
+  background: linear-gradient(180deg, transparent 40%, rgba(8,8,12,0.85) 100%);
+  transition: opacity 0.4s var(--transition);
 }
-.card:hover .thumb::after { transform: translateX(100%); }
+.thumb::after {
+  content: attr(data-emoji);
+  position: absolute;
+  bottom: 12px;
+  left: 16px;
+  font-size: 2rem;
+  z-index: 2;
+  filter: drop-shadow(0 2px 8px rgba(0,0,0,0.5));
+}
+.thumb.ep1 { background-image: url('https://images.unsplash.com/photo-1518391846015-55a9cc003b25?w=800&q=80'); }
+.thumb.ep2 { background-image: url('https://images.unsplash.com/photo-1508804185872-d7badad00f7d?w=800&q=80'); }
+.thumb.ep3 { background-image: url('https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=800&q=80'); }
 
 .card .ep-num {
   display: inline-block;
@@ -639,19 +647,19 @@ footer p { margin-top: 0.5rem; }
   </div>
   <div class="grid">
     <article class="card">
-      <div class="thumb">🎬</div>
+      <div class="thumb ep1" data-emoji="🎬"></div>
       <span class="ep-num" data-fr="Épisode 01" data-zh="第一集">Épisode 01</span>
       <h3 data-fr="Le Pont" data-zh="桥">Le Pont</h3>
       <p data-fr="Une rencontre entre Abidjan et Shanghai." data-zh="阿比让与上海的相遇。">Une rencontre entre Abidjan et Shanghai.</p>
     </article>
     <article class="card">
-      <div class="thumb">🌏</div>
+      <div class="thumb ep2" data-emoji="🌏"></div>
       <span class="ep-num" data-fr="Épisode 02" data-zh="第二集">Épisode 02</span>
       <h3 data-fr="Deux langues" data-zh="两种语言">Deux langues</h3>
       <p data-fr="Quand le français rencontre le mandarin." data-zh="当法语遇见普通话。">Quand le français rencontre le mandarin.</p>
     </article>
     <article class="card">
-      <div class="thumb">🎭</div>
+      <div class="thumb ep3" data-emoji="🎭"></div>
       <span class="ep-num" data-fr="Épisode 03" data-zh="第三集">Épisode 03</span>
       <h3 data-fr="Identités" data-zh="身份">Identités</h3>
       <p data-fr="Regard sociologique sur la jeunesse." data-zh="对青年的社会学视角。">Regard sociologique sur la jeunesse.</p>
