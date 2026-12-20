@@ -3,8 +3,222 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>KIMDRA — Mini-séries drama | Côte d'Ivoire</title>
-<meta name="description" content="KIMDRA — Mini-séries drama chinoises et ivoiriennes. Par Kim, étudiante en sociologie, bilingue FR/ZH.">
+<title>KIMDRA — Mini-séries façon drama chinois</title>
+<meta name="description" content="KIMDRA — Mini-séries originales et recommandations de dramas chinois populaires. Par Kim, en Côte d'Ivoire.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ===== RESET & VARIABLES ===== */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --bg: #08080c;
+  --bg-2: #0f0f16;
+  --surface: rgba(255,255,255,0.04);
+  --surface-hover: rgba(255,255,255,0.08);
+  --border: rgba(255,255,255,0.08);
+  --accent: #ff3b5c;
+  --accent-2: #ffb347;
+  --accent-glow: rgba(255,59,92,0.35);
+  --text: #f5f5f7;
+  --muted: #8b8b96;
+  --radius: 20px;
+  --radius-sm: 12px;
+  --transition: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 { font-family: 'Playfair Display', serif; letter-spacing: -0.02em; }
+
+/* Grain overlay cinéma */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+::selection { background: var(--accent); color: #fff; }
+
+/* ===== NAV ===== */
+.nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.1rem 2.5rem;
+  background: rgba(8,8,12,0.65);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border-bottom: 1px solid var(--border);
+  transition: padding 0.3s var(--transition);
+}
+.nav.scrolled { padding: 0.8rem 2.5rem; }
+
+.logo {
+  font-family: 'Playfair Display', serif;
+  font-weight: 900;
+  font-size: 1.5rem;
+  color: var(--text);
+  text-decoration: none;
+  letter-spacing: 0.5px;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+.logo span {
+  color: var(--accent);
+  text-shadow: 0 0 20px var(--accent-glow);
+}
+
+.nav nav { display: flex; align-items: center; gap: 2rem; }
+.nav nav a {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: color 0.3s var(--transition);
+  position: relative;
+}
+.nav nav a::after {
+  content: '';
+  position: absolute;
+  bottom: -6px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--accent);
+  transition: width 0.3s var(--transition);
+}
+.nav nav a:hover { color: var(--text); }
+.nav nav a:hover::after { width: 100%; }
+
+.lang-btn {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 0.45rem 1rem;
+  border-radius: 50px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: 500;
+  transition: all 0.3s var(--transition);
+  font-family: inherit;
+}
+.lang-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  box-shadow: 0 0 20px var(--accent-glow);
+}
+
+/* ===== SLIDER ===== */
+.slider {
+  position: relative;
+  height: 100vh;
+  min-height: 600px;
+  overflow: hidden;
+}
+
+.slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 1s var(--transition), visibility 1s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 2rem;
+}
+.slide.active { opacity: 1; visibility: visible; z-index: 1; }
+
+.slide::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+.slide-1::before {
+  background:
+    linear-gradient(135deg, rgba(13,13,24,0.88) 0%, rgba(8,8,12,0.95) 100%),
+    url('https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?w=1920&q=80') center/cover no-repeat;
+}
+.slide-2::before {
+  background:
+    linear-gradient(135deg, rgba(24,13,13,0.88) 0%, rgba(8,8,12,0.95) 100%),
+    url('https://images.unsplash.com/photo-1547981609-4b6bfe67ca0b?w=1920&q=80') center/cover no-repeat;
+}
+.slide-3::before {
+  background:
+    linear-gradient(135deg, rgba(13,24,16,0.88) 0%, rgba(8,8,12,0.95) 100%),
+    url('https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?w=1920&q=80') center/cover no-repeat;
+}
+
+.slide-content {
+  max-width: 850px;
+  position: relative;
+  z-index: 2;
+}
+
+.slide-content .tagline {
+  display: inline-block;
+  color: var(--accent-2);
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  font-weight: 600;
+  margin-bottom: 2rem;
+  padding: 0.5rem 1.2rem;
+  border: 1px solid rgba(255,179,71,0.3);
+  border-radius: 50px;
+  background: rgba(255,179,71,0.06);
+  backdrop-filter: blur(10px);
+}
+
+.slide-content h1 {
+  font-size: clamp(2.5rem, 7vw, 5rem);
+  line-height: 1.05;
+  margin-bottom: 1.5rem;
+  font-weight: 900;
+  background: linear-gradient(135deg, #fff 0%, #ffd4dc 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.slide-content .subtitle {
+  color: var(--muted);
+  font-size: 1.15rem;
+  font-weight: 300;
+  margin-bottom: 2.5rem;
+  max-width: 600px;
+  margin-left: auto;
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KIMDRA — Mini-séries façon drama chinois</title>
+<meta name="description" content="KIMDRA — Mini-séries originales et recommandations de dramas chinois populaires. Par Kim, en Côte d'Ivoire.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -450,6 +664,42 @@ body::before {
   font-weight: 300;
 }
 
+/* ===== RECOMMANDATIONS ===== */
+.reco-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.2rem;
+}
+.reco {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 1.3rem 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  transition: all 0.3s var(--transition);
+}
+.reco:hover {
+  border-color: var(--accent);
+  background: var(--surface-hover);
+  transform: translateX(4px);
+}
+.reco .flag {
+  font-size: 1.8rem;
+  flex-shrink: 0;
+}
+.reco h3 {
+  font-size: 1.05rem;
+  margin-bottom: 0.2rem;
+  font-weight: 700;
+}
+.reco p {
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-weight: 300;
+}
+
 /* ===== À PROPOS ===== */
 .about {
   max-width: 900px;
@@ -587,6 +837,7 @@ footer p { margin-top: 0.5rem; }
   <a href="#" class="logo">KIM<span>DRA</span></a>
   <nav>
     <a href="#episodes" data-fr="Épisodes" data-zh="剧集">Épisodes</a>
+    <a href="#recos" data-fr="Recommandations" data-zh="推荐">Recommandations</a>
     <a href="#apropos" data-fr="À propos" data-zh="关于">À propos</a>
     <a href="#contact" data-fr="Contact" data-zh="联系">Contact</a>
     <button id="langBtn" class="lang-btn">中文</button>
@@ -599,10 +850,10 @@ footer p { margin-top: 0.5rem; }
     <div class="slide-content">
       <p class="tagline" data-fr="Mini-séries · Drama · Culture" data-zh="迷你剧 · 剧情 · 文化">Mini-séries · Drama · Culture</p>
       <h1 data-fr="Des histoires qui traversent les cultures" data-zh="跨越文化的故事">Des histoires qui traversent les cultures</h1>
-      <p class="subtitle" data-fr="Par Kim — étudiante en sociologie, bilingue français-chinois, basée en Côte d'Ivoire." data-zh="由Kim制作 — 社会学学生，法语中文双语，位于科特迪瓦。">Par Kim — étudiante en sociologie, bilingue français-chinois, basée en Côte d'Ivoire.</p>
+      <p class="subtitle" data-fr="Par Kim — des mini-séries originales inspirées des dramas chinois, depuis la Côte d'Ivoire." data-zh="由Kim制作 — 原创迷你剧，灵感来自中国剧，来自科特迪瓦。">Par Kim — des mini-séries originales inspirées des dramas chinois, depuis la Côte d'Ivoire.</p>
       <div class="hero-btns">
         <a href="#episodes" class="btn primary" data-fr="Voir les épisodes" data-zh="观看剧集">Voir les épisodes</a>
-        <a href="#apropos" class="btn ghost" data-fr="Découvrir Kim" data-zh="了解Kim">Découvrir Kim</a>
+        <a href="#recos" class="btn ghost" data-fr="Dramas populaires" data-zh="热门剧">Dramas populaires</a>
       </div>
     </div>
   </div>
@@ -611,7 +862,7 @@ footer p { margin-top: 0.5rem; }
     <div class="slide-content">
       <p class="tagline" data-fr="Abidjan · Shanghai" data-zh="阿比让 · 上海">Abidjan · Shanghai</p>
       <h1 data-fr="Le pont entre deux mondes" data-zh="两个世界之间的桥">Le pont entre deux mondes</h1>
-      <p class="subtitle" data-fr="Quand la sociologie rencontre le drama chinois." data-zh="当社会学遇见中国剧。">Quand la sociologie rencontre le drama chinois.</p>
+      <p class="subtitle" data-fr="Quand l'Afrique rencontre le drama chinois." data-zh="当非洲遇见中国剧。">Quand l'Afrique rencontre le drama chinois.</p>
       <div class="hero-btns">
         <a href="#episodes" class="btn primary" data-fr="Voir les épisodes" data-zh="观看剧集">Voir les épisodes</a>
       </div>
@@ -620,9 +871,9 @@ footer p { margin-top: 0.5rem; }
 
   <div class="slide slide-3">
     <div class="slide-content">
-      <p class="tagline" data-fr="Bilingue · FR / ZH" data-zh="双语 · 法语 / 中文">Bilingue · FR / ZH</p>
-      <h1 data-fr="Deux langues, une seule voix" data-zh="两种语言，同一个声音">Deux langues, une seule voix</h1>
-      <p class="subtitle" data-fr="Des mini-séries qui parlent à tous." data-zh="面向所有人的迷你剧。">Des mini-séries qui parlent à tous.</p>
+      <p class="tagline" data-fr="Nouveaux épisodes" data-zh="新剧集">Nouveaux épisodes</p>
+      <h1 data-fr="Chaque semaine, une nouvelle histoire" data-zh="每周一个新故事">Chaque semaine, une nouvelle histoire</h1>
+      <p class="subtitle" data-fr="Des mini-séries courtes, intenses, à savourer." data-zh="短小精悍的迷你剧，值得细细品味。">Des mini-séries courtes, intenses, à savourer.</p>
       <div class="hero-btns">
         <a href="#contact" class="btn primary" data-fr="Collaborer" data-zh="合作">Collaborer</a>
       </div>
@@ -662,32 +913,85 @@ footer p { margin-top: 0.5rem; }
       <div class="thumb ep3" data-emoji="🎭"></div>
       <span class="ep-num" data-fr="Épisode 03" data-zh="第三集">Épisode 03</span>
       <h3 data-fr="Identités" data-zh="身份">Identités</h3>
-      <p data-fr="Regard sociologique sur la jeunesse." data-zh="对青年的社会学视角。">Regard sociologique sur la jeunesse.</p>
+      <p data-fr="Un regard personnel sur la jeunesse." data-zh="对青年的个人视角。">Un regard personnel sur la jeunesse.</p>
     </article>
   </div>
 </section>
 
+<!-- RECOMMANDATIONS -->
+<section id="recos" class="section alt">
+  <div class="section-header">
+    <span class="eyebrow" data-fr="À voir" data-zh="必看">À voir</span>
+    <h2 data-fr="Dramas populaires" data-zh="热门剧集">Dramas populaires</h2>
+  </div>
+  <p class="center" data-fr="Une sélection de dramas chinois que j'aime et que je recommande." data-zh="我喜欢的中国剧精选推荐。">Une sélection de dramas chinois que j'aime et que je recommande.</p>
+  <div class="reco-list">
+    <div class="reco">
+      <span class="flag">🏯</span>
+      <div>
+        <h3>Nirvana in Fire</h3>
+        <p data-fr="Complot, loyauté, chefs-d'œuvre." data-zh="权谋、忠诚、杰作。">Complot, loyauté, chefs-d'œuvre.</p>
+      </div>
+    </div>
+    <div class="reco">
+      <span class="flag">🌸</span>
+      <div>
+        <h3>Ashes of Love</h3>
+        <p data-fr="Romance immortelle, émotions fortes." data-zh="不朽的爱情，强烈的情感。">Romance immortelle, émotions fortes.</p>
+      </div>
+    </div>
+    <div class="reco">
+      <span class="flag">🗡️</span>
+      <div>
+        <h3>The Untamed</h3>
+        <p data-fr="Aventure, amitié, wuxia." data-zh="冒险、友谊、武侠。">Aventure, amitié, wuxia.</p>
+      </div>
+    </div>
+    <div class="reco">
+      <span class="flag">🏙️</span>
+      <div>
+        <h3>Go Ahead</h3>
+        <p data-fr="Famille, jeunesse, tendresse." data-zh="家庭、青春、温情。">Famille, jeunesse, tendresse.</p>
+      </div>
+    </div>
+    <div class="reco">
+      <span class="flag">🌙</span>
+      <div>
+        <h3>Love Between Fairy and Devil</h3>
+        <p data-fr="Fantastique, romance, magie." data-zh="奇幻、爱情、魔法。">Fantastique, romance, magie.</p>
+      </div>
+    </div>
+    <div class="reco">
+      <span class="flag">🎎</span>
+      <div>
+        <h3>Story of Yanxi Palace</h3>
+        <p data-fr="Palais, stratégie, héroïne forte." data-zh="宫廷、策略、坚强女主。">Palais, stratégie, héroïne forte.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- À PROPOS -->
-<section id="apropos" class="section alt">
+<section id="apropos" class="section">
   <div class="about">
     <div class="about-text">
       <div class="section-header" style="text-align:left;">
         <span class="eyebrow" data-fr="Portrait" data-zh="肖像">Portrait</span>
         <h2 data-fr="À propos de Kim" data-zh="关于Kim">À propos de Kim</h2>
       </div>
-      <p data-fr="Étudiante en sociologie, passionnée par les dramas chinois et la création vidéo. Je raconte des histoires courtes qui mêlent les cultures ivoirienne et chinoise." data-zh="社会学学生，热爱中国剧和视频创作。我讲述融合科特迪瓦与中国文化的短故事。">Étudiante en sociologie, passionnée par les dramas chinois et la création vidéo. Je raconte des histoires courtes qui mêlent les cultures ivoirienne et chinoise.</p>
+      <p data-fr="Passionnée par les dramas chinois, je crée des mini-séries originales qui s'en inspirent. J'aime raconter des histoires courtes, intenses, avec une touche de culture chinoise — parfois quelques mots en mandarin." data-zh="热爱中国剧，我创作受其启发的原创迷你剧。我喜欢讲述短小精悍的故事，带有一点中国文化——有时会用几句普通话。">Passionnée par les dramas chinois, je crée des mini-séries originales qui s'en inspirent. J'aime raconter des histoires courtes, intenses, avec une touche de culture chinoise — parfois quelques mots en mandarin.</p>
       <ul class="skills">
         <li>🎥 <span data-fr="Caméra & jeu" data-zh="镜头与表演">Caméra & jeu</span></li>
-        <li>🌍 <span data-fr="Bilingue FR / ZH" data-zh="法语/中文双语">Bilingue FR / ZH</span></li>
-        <li>📚 <span data-fr="Sociologie" data-zh="社会学">Sociologie</span></li>
         <li>✍️ <span data-fr="Écriture de mini-séries" data-zh="迷你剧编剧">Écriture de mini-séries</span></li>
+        <li>🎬 <span data-fr="Inspiration dramas chinois" data-zh="中国剧灵感">Inspiration dramas chinois</span></li>
+        <li>🇨🇮 <span data-fr="Côte d'Ivoire" data-zh="科特迪瓦">Côte d'Ivoire</span></li>
       </ul>
     </div>
   </div>
 </section>
 
 <!-- CONTACT -->
-<section id="contact" class="section">
+<section id="contact" class="section alt">
   <div class="section-header">
     <span class="eyebrow" data-fr="Parlons-en" data-zh="聊一聊">Parlons-en</span>
     <h2 data-fr="Contact" data-zh="联系">Contact</h2>
@@ -789,7 +1093,7 @@ const observer = new IntersectionObserver(entries => {
   });
 }, { threshold: 0.1 });
 
-document.querySelectorAll('.card, .skills li').forEach(el => {
+document.querySelectorAll('.card, .skills li, .reco').forEach(el => {
   el.style.opacity = '0';
   el.style.transform = 'translateY(30px)';
   el.style.transition = 'opacity 0.7s cubic-bezier(0.4,0,0.2,1), transform 0.7s cubic-bezier(0.4,0,0.2,1)';
@@ -798,3 +1102,4 @@ document.querySelectorAll('.card, .skills li').forEach(el => {
 </script>
 </body>
 </html>
+
